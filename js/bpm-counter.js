@@ -279,6 +279,7 @@
     }
 
     document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('touchstart', onTouchStart, { passive: false });
 
     // Initial render
     updateUI();
@@ -291,3 +292,12 @@
     init();
   }
 })();
+  // === Full-screen mobile tap ===
+  function onTouchStart(e) {
+    const tag = e.target.tagName;
+    if (tag === 'BUTTON' || tag === 'A' || tag === 'SELECT' || tag === 'INPUT') return;
+    if (e.target.closest('.lang-switcher')) return;
+    if (e.target.closest('.footer-links') || e.target.closest('.cross-links')) return;
+    e.preventDefault();
+    handleTap();
+  }
