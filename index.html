@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BPM Counter — Tap Tempo Tool | Free Online Beats Per Minute Calculator</title>
+  <meta name="description" content="Free online BPM counter (tap tempo). Tap to find the BPM of any song. Includes note-to-frequency converter, genre detection, and visual metronome." />
+  <meta name="keywords" content="BPM counter, tap tempo, beats per minute, music tool, tempo finder, note to frequency" />
+  <meta name="author" content="[PRÉNOM NOM]" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="BPM Counter — Tap Tempo Tool" />
+  <meta property="og:description" content="Free online BPM counter. Tap to find the tempo of any song. Note frequency converter included." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://[NOM_DU_SITE]/" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Google AdSense verification code -->
+  <!-- <script data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script> -->
+
+  <link rel="canonical" href="https://[NOM_DU_SITE]/" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎵</text></svg>" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <nav>
+      <a href="/" class="logo">BPM Counter</a>
+      <ul class="nav-links">
+        <li><a href="/" class="active">BPM Counter</a></li>
+        <li><a href="tools/note-frequencies.html">Note Frequencies</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <div class="bpm-container">
+      <h1>BPM Counter</h1>
+      <p class="bpm-subtitle">Tap to the beat to find the tempo of any song</p>
+
+      <!-- BPM Display -->
+      <div class="bpm-label">Beats Per Minute</div>
+      <div id="bpm-display" class="bpm-display">—</div>
+
+      <!-- Metronome LED -->
+      <div id="metronome-led" class="metronome-led"></div>
+
+      <!-- Tap Button -->
+      <button id="tap-btn" class="tap-btn" aria-label="Tap to the beat">
+        <span class="tap-text">TAP</span>
+        <span class="key-hint">SPACE</span>
+      </button>
+
+      <!-- Reset -->
+      <button id="reset-btn" class="reset-btn">Reset</button>
+
+      <!-- Stats -->
+      <div class="bpm-stats">
+        <div class="stat-card">
+          <div id="stat-avg" class="stat-value">—</div>
+          <div class="stat-label">Average</div>
+        </div>
+        <div class="stat-card">
+          <div id="stat-min" class="stat-value">—</div>
+          <div class="stat-label">Min</div>
+        </div>
+        <div class="stat-card">
+          <div id="stat-max" class="stat-value">—</div>
+          <div class="stat-label">Max</div>
+        </div>
+      </div>
+
+      <!-- Genre Suggestion -->
+      <div id="genre-suggestion" class="genre-suggestion">
+        <span class="genre-label">Start tapping to detect the genre</span>
+      </div>
+
+      <!-- Tap History -->
+      <div class="tap-history">
+        <h3>Tap History</h3>
+        <div id="history-list" class="history-list">
+          <span style="color:var(--text-muted);font-size:0.85rem;">No taps yet</span>
+        </div>
+        <div id="interval-chart" class="interval-chart"></div>
+        <div id="tap-count" class="tap-count">0 taps</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <!-- AdSense placeholder -->
+    <div class="ad-placeholder">
+      <!-- Google AdSense — Responsive Footer Ad -->
+      <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+      <span>Advertisement</span>
+    </div>
+
+    <div class="footer-links">
+      <a href="tools/note-frequencies.html">Note to Frequency</a>
+      <a href="legal/mentions-legales.html">Legal Notice</a>
+      <a href="legal/confidentialite.html">Privacy Policy</a>
+      <a href="legal/contact.html">Contact</a>
+    </div>
+    <div class="footer-copy">
+      &copy; 2026 BPM Counter. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="js/bpm-counter.js"></script>
+</body>
+</html>

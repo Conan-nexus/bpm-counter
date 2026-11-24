@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Note to Frequency Converter — Music Tool | BPM Counter</title>
+  <meta name="description" content="Convert musical notes to frequencies (Hz). Select any note and octave to get the exact frequency using the formula f = 440 × 2^((n-69)/12)." />
+  <meta name="keywords" content="note to frequency, note frequency, Hz, musical notes, A4 440Hz, pitch calculator" />
+  <meta name="author" content="[PRÉNOM NOM]" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Note to Frequency Converter" />
+  <meta property="og:description" content="Convert any musical note to its frequency in Hz. f = 440 × 2^((n-69)/12)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://[NOM_DU_SITE]/tools/note-frequencies.html" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Google AdSense verification code -->
+  <!-- <script data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script> -->
+
+  <link rel="canonical" href="https://[NOM_DU_SITE]/tools/note-frequencies.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎵</text></svg>" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <nav>
+      <a href="/" class="logo">BPM Counter</a>
+      <ul class="nav-links">
+        <li><a href="/">BPM Counter</a></li>
+        <li><a href="note-frequencies.html" class="active">Note Frequencies</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <div class="tool-card">
+      <h1>Note to Frequency Converter</h1>
+      <p class="tool-desc">Select a note and octave to see its exact frequency</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="note-select">Note</label>
+          <select id="note-select">
+            <option value="C">C</option>
+            <option value="C#">C# / D♭</option>
+            <option value="D">D</option>
+            <option value="D#">D# / E♭</option>
+            <option value="E">E</option>
+            <option value="F">F</option>
+            <option value="F#">F# / G♭</option>
+            <option value="G">G</option>
+            <option value="G#">G# / A♭</option>
+            <option value="A" selected>A</option>
+            <option value="A#">A# / B♭</option>
+            <option value="B">B</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="octave-select">Octave</label>
+          <select id="octave-select">
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4" selected>4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="result-display">
+        <div class="result-label">Frequency</div>
+        <div id="freq-result" class="result-value">440.00</div>
+        <div class="result-formula">f = 440 × 2<sup>((n−69)/12)</sup></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <!-- AdSense placeholder -->
+    <div class="ad-placeholder">
+      <!-- Google AdSense — Responsive Footer Ad -->
+      <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+      <span>Advertisement</span>
+    </div>
+
+    <div class="footer-links">
+      <a href="/">BPM Counter</a>
+      <a href="../legal/mentions-legales.html">Legal Notice</a>
+      <a href="../legal/confidentialite.html">Privacy Policy</a>
+      <a href="../legal/contact.html">Contact</a>
+    </div>
+    <div class="footer-copy">
+      &copy; 2026 BPM Counter. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const NOTES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+      const A4_INDEX = 69; // MIDI number of A4
+      const A4_FREQ = 440;
+
+      const noteSelect = document.getElementById('note-select');
+      const octaveSelect = document.getElementById('octave-select');
+      const freqResult = document.getElementById('freq-result');
+
+      function updateFrequency() {
+        const noteIdx = NOTES.indexOf(noteSelect.value);
+        const octave = parseInt(octaveSelect.value, 10);
+        // MIDI note number = (octave + 1) * 12 + noteIdx
+        // But standard: C0 = 12, so note 0 = C0, note 12 = C1, ...
+        // Actually: MIDI note number = (octave + 1) * 12 + noteIdx... no.
+        // Standard: C4 = 60, D4=62, E4=64, F4=65, G4=67, A4=69, B4=71
+        // C0 = 12, so note = octave * 12 + noteIdx + 12? Let me use the proper formula.
+        // MIDI: note number = noteIdx + (octave + 1) * 12 — because C0 = noteIdx 0 + (0+1)*12 = 12. Yes.
+        // Actually let me check: C4 = 60 = 0(C) + (4+1)*12 = 60. 
+        // A4 = 9(A) + (4+1)*12 = 9 + 60 = 69. Yes correct.
+        // Standard: C0 = 12, so note 0 is C-1? No, let's just use the known working formula:
+        // n = noteIndex + (octave * 12) — but C4=60 means C index 0, octave 4: 0+4*12=48. That gives C4=48 which is wrong.
+        // Let me use: n = noteIdx + (octave + 1) * 12. For C4: 0 + 5*12 = 60. For A4: 9 + 5*12 = 69. Yes.
+        const n = noteIdx + (octave + 1) * 12;
+        const freq = A4_FREQ * Math.pow(2, (n - A4_INDEX) / 12);
+        const rounded = freq >= 1000 ? freq.toFixed(1) : freq.toFixed(2);
+        freqResult.textContent = rounded + ' Hz';
+      }
+
+      noteSelect.addEventListener('change', updateFrequency);
+      octaveSelect.addEventListener('change', updateFrequency);
+      updateFrequency();
+    })();
+  </script>
+</body>
+</html>
