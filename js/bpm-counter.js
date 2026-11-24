@@ -254,17 +254,17 @@
 
   // === Init ===
   function init() {
-    bpmDisplay = document.getElementById('bpm-display');
-    tapBtn = document.getElementById('tap-btn');
-    resetBtn = document.getElementById('reset-btn');
-    tapCount = document.getElementById('tap-count');
-    genreEl = document.getElementById('genre-suggestion');
-    historyList = document.getElementById('history-list');
-    intervalChart = document.getElementById('interval-chart');
-    metronomeLed = document.getElementById('metronome-led');
-    statAvg = document.getElementById('stat-avg');
-    statMin = document.getElementById('stat-min');
-    statMax = document.getElementById('stat-max');
+    bpmDisplay = document.getElementById('bpmValue');
+    tapBtn = document.getElementById('tapButton');
+    resetBtn = document.getElementById('resetButton');
+    tapCount = document.getElementById('tapCount');
+    genreEl = document.getElementById('genreDisplay');
+    historyList = document.getElementById('historyList');
+    intervalChart = document.getElementById('historyBars');
+    metronomeLed = document.getElementById('metronomeLed');
+    statAvg = document.getElementById('avgBpm');
+    statMin = document.getElementById('minBpm');
+    statMax = document.getElementById('maxBpm');
 
     if (tapBtn) {
       tapBtn.addEventListener('click', handleTap);
