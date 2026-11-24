@@ -7,19 +7,23 @@
   <meta name="description" content="Convert musical notes to frequencies (Hz). Select any note and octave to get the exact frequency using the formula f = 440 × 2^((n-69)/12)." />
   <meta name="keywords" content="note to frequency, note frequency, Hz, musical notes, A4 440Hz, pitch calculator" />
   <meta name="author" content="Conan Holding" />
+
   <!-- Open Graph -->
   <meta property="og:title" content="Note to Frequency Converter" />
   <meta property="og:description" content="Convert any musical note to its frequency in Hz. f = 440 × 2^((n-69)/12)." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tap-tempo.net/tools/note-frequencies.html" />
   <meta property="og:locale" content="en_US" />
+
   <!-- Google AdSense verification code -->
   <!-- <script data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script> -->
+
   <link rel="canonical" href="https://tap-tempo.net/tools/note-frequencies.html" />
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎵</text></svg>" />
 </head>
 <body>
+
   <!-- Header -->
   <header>
     <nav>
@@ -30,11 +34,13 @@
       </ul>
     </nav>
   </header>
+
   <!-- Main Content -->
   <main>
     <div class="tool-card">
       <h1>Note to Frequency Converter</h1>
       <p class="tool-desc">Select a note and octave to see its exact frequency</p>
+
       <div class="form-row">
         <div class="form-group">
           <label for="note-select">Note</label>
@@ -68,6 +74,7 @@
           </select>
         </div>
       </div>
+
       <div class="result-display">
         <div class="result-label">Frequency</div>
         <div id="freq-result" class="result-value">440.00</div>
@@ -75,6 +82,7 @@
       </div>
     </div>
   </main>
+
   <!-- Footer -->
   <footer>
     <!-- AdSense placeholder -->
@@ -84,6 +92,7 @@
       <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
       <span>Advertisement</span>
     </div>
+
     <div class="footer-links">
       <a href="/">BPM Counter</a>
       <a href="../legal/mentions-legales.html">Legal Notice</a>
@@ -97,20 +106,26 @@
       <a href="https://deadline-calculator.com">Deadline Calculator</a> •
       <a href="https://tap-tempo.net/">BPM Counter</a>
     </div>
+
     <div class="footer-copy">
       &copy; 2026 BPM Counter. All rights reserved.
     </div>
   </footer>
+
   <script src="../js/translator.js"></script>
+
   <script>
     (function () {
       'use strict';
+
       const NOTES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
       const A4_INDEX = 69; // MIDI number of A4
       const A4_FREQ = 440;
+
       const noteSelect = document.getElementById('note-select');
       const octaveSelect = document.getElementById('octave-select');
       const freqResult = document.getElementById('freq-result');
+
       function updateFrequency() {
         const noteIdx = NOTES.indexOf(noteSelect.value);
         const octave = parseInt(octaveSelect.value, 10);
@@ -130,6 +145,7 @@
         const rounded = freq >= 1000 ? freq.toFixed(1) : freq.toFixed(2);
         freqResult.textContent = rounded + ' Hz';
       }
+
       noteSelect.addEventListener('change', updateFrequency);
       octaveSelect.addEventListener('change', updateFrequency);
       updateFrequency();

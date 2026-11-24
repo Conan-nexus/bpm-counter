@@ -7,6 +7,7 @@
   <meta name="description" content="Free online BPM counter (tap tempo). Tap to find the BPM of any song. Includes note-to-frequency converter, genre detection, and visual metronome." />
   <meta name="keywords" content="BPM counter, tap tempo, beats per minute, music tool, tempo finder, note to frequency" />
   <meta name="author" content="Conan Holding" />
+
   <!-- Open Graph -->
   <meta property="og:title" content="BPM Counter — Tap Tempo Tool" />
   <meta property="og:description" content="Free online BPM counter. Tap to find the tempo of any song. Note frequency converter included." />
@@ -14,16 +15,20 @@
   <meta property="og:url" content="https://tap-tempo.net/" />
   <meta property="og:locale" content="en_US" />
   <link rel="canonical" href="https://tap-tempo.net/" />
+
   <!-- Google AdSense verification code -->
   <!-- <script data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script> -->
+
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+
   <!-- ====== LANGUAGE SWITCHER ====== -->
   <div class="lang-switcher">
     <button onclick="BPMlang.setLang('fr')" class="lang-btn" title="Français">🇫🇷</button>
     <button onclick="BPMlang.setLang('en')" class="lang-btn" title="English">🇬🇧</button>
   </div>
+
   <!-- ====== HEADER ====== -->
   <header class="site-header">
     <div class="header-inner">
@@ -38,21 +43,26 @@
       </nav>
     </div>
   </header>
+
   <!-- ====== MAIN ====== -->
   <main class="main-content">
     <div class="bpm-container">
       <h1 data-i18n="siteTitle">BPM Counter — Tap Tempo</h1>
       <p class="bpm-subtitle" data-i18n="noGenre">— Start tapping —</p>
+
       <!-- BPM Display -->
       <div class="bpm-display">
         <span class="bpm-value" id="bpmValue">0</span>
         <span class="bpm-label" data-i18n="bpm">BPM</span>
       </div>
+
       <!-- Metronome LED -->
       <div class="metronome-led" id="metronomeLed"></div>
+
       <!-- TAP Button -->
       <button class="tap-button" id="tapButton" data-i18n="tap">TAP</button>
       <p class="tap-hint">[ Space ]</p>
+
       <!-- Stats -->
       <div class="bpm-stats">
         <div class="stat">
@@ -72,13 +82,16 @@
           <span class="stat-label" data-i18n="taps">Taps</span>
         </div>
       </div>
+
       <!-- Genre -->
       <div class="genre-box">
         <span class="genre-label" data-i18n="genre">Genre</span>
         <span class="genre-value" id="genreDisplay">—</span>
       </div>
+
       <!-- Reset -->
       <button class="reset-button" id="resetButton" data-i18n="reset">Reset</button>
+
       <!-- History -->
       <div class="history-section">
         <h3 data-i18n="history">History</h3>
@@ -89,9 +102,11 @@
       </div>
     </div>
   </main>
+
   <!-- ====== FOOTER ====== -->
   <footer class="site-footer">
     <div class="footer-inner">
+
       <!-- CROSS-LINKS SEO -->
       <div class="cross-links">
         <strong data-i18n="tools">🇬🇧 Free Online Tools:</strong>
@@ -100,6 +115,7 @@
         <a href="https://deadline-calculator.com">Deadline Calculator</a> •
         <a href="https://tap-tempo.net/">BPM Counter</a>
       </div>
+
       <!-- AdSense placeholder -->
       <div class="ad-placeholder">
         <!-- Google AdSense — Responsive Footer Ad -->
@@ -107,7 +123,19 @@
         <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
         <span data-i18n="ad">Advertisement</span>
       </div>
+
       <div class="footer-links">
         <a href="tools/note-frequencies.html" data-i18n="noteFreq">Note → Frequency</a>
         <a href="legal/mentions-legales.html" data-i18n="legalNotice">Legal Notice</a>
         <a href="legal/confidentialite.html" data-i18n="privacy">Privacy Policy</a>
+      </div>
+      <div class="footer-copy" data-i18n="copy">
+        &copy; 2026 BPM Counter. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/translator.js"></script>
+  <script src="js/bpm-counter.js"></script>
+</body>
+</html>
