@@ -8,7 +8,7 @@
   const translations = {
     fr: {
       siteTitle: "BPM Counter — Tap Tempo",
-      tap: "TAPPEZ",
+      tap: "TAP",
       reset: "Réinitialiser",
       bpm: "BPM",
       avg: "Moy",
