@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.tap-tempo.net/sitemap.xml
+Sitemap: https://tap-tempo.net/sitemap.xml
