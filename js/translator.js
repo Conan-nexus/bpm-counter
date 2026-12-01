@@ -38,6 +38,7 @@
       mazeGen: "Maze Generator",
       deadlineCalc: "Deadline Calculator",
       bpmHere: "BPM Counter",
+      terms: "CGU",
     },
     en: {
       siteTitle: "BPM Counter — Tap Tempo Tool",
@@ -69,6 +70,7 @@
       mazeGen: "Maze Generator",
       deadlineCalc: "Deadline Calculator",
       bpmHere: "BPM Counter",
+      terms: "Terms &amp; Conditions",
     }
   };
 
