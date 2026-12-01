@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comment utiliser un BPM Counter (Tap Tempo) — Guide Complet</title>
+  <meta name="description" content="Apprenez à utiliser un compteur BPM (tap tempo) pour trouver le tempo de n'importe quelle chanson. Guide pas à pas avec astuces." />
+  <meta name="keywords" content="comment utiliser BPM counter, tap tempo guide, trouver BPM chanson, beats per minute tutoriel, guide tempo" />
+  <meta name="author" content="Conan Holding" />
+  <meta name="google-adsense-account" content="ca-pub-3353013606252128">
+  <meta property="og:title" content="Comment utiliser un BPM Counter (Tap Tempo) — Guide Complet" />
+  <meta property="og:description" content="Apprenez à utiliser notre compteur BPM tap tempo pour trouver le tempo de n'importe quelle chanson." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://tap-tempo.net/guide/comment-utiliser-tap-tempo" />
+  <meta property="og:locale" content="fr_FR" />
+  <link rel="canonical" href="https://tap-tempo.net/guide/comment-utiliser-tap-tempo" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3353013606252128" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="lang-switcher">
+    <button onclick="location.href='comment-utiliser-tap-tempo'" class="lang-btn" title="Français">🇫🇷</button>
+    <button onclick="location.href='how-to-use-tap-tempo'" class="lang-btn" title="English">🇬🇧</button>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="logo"><span class="logo-icon">🎵</span><span>BPM Counter</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/tools/note-frequencies">Note → Fréquence</a></li>
+          <li><a href="/guide/comment-utiliser-tap-tempo">Guide</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content" style="max-width: 800px;">
+    <article itemscope itemtype="https://schema.org/Article">
+      <meta itemprop="headline" content="Comment utiliser un BPM Counter (Tap Tempo) — Guide Complet" />
+      <meta itemprop="author" content="Conan Holding" />
+      <meta itemprop="datePublished" content="2026-12-01" />
+
+      <h1 itemprop="headline">Comment utiliser un BPM Counter (Tap Tempo)</h1>
+      <p class="bpm-subtitle">Un guide complet pour trouver le tempo de n'importe quelle chanson avec notre compteur BPM gratuit.</p>
+
+      <div itemprop="articleBody">
+        <h2>Qu'est-ce qu'un BPM Counter ?</h2>
+        <p>Un compteur BPM (Beats Per Minute), aussi appelé outil <strong>tap tempo</strong>, vous permet de trouver le tempo d'une chanson en tapant simplement en rythme avec la musique. Chaque fois que vous tapez (sur un bouton ou la barre d'espace), l'outil mesure l'intervalle entre les taps et calcule la moyenne des BPM. C'est la méthode la plus rapide et la plus intuitive pour déterminer le tempo sans équipement spécialisé.</p>
+        <p>Notre compteur BPM gratuit fonctionne instantanément dans votre navigateur — sans téléchargement ni inscription. Il inclut également un convertisseur note-fréquence et une détection de genre musical.</p>
+
+        <h2>Comment trouver le BPM d'une chanson (étape par étape)</h2>
+        <ol>
+          <li><strong>Ouvrez le compteur BPM</strong> sur <a href="https://tap-tempo.net">tap-tempo.net</a>.</li>
+          <li><strong>Écoutez le morceau</strong> que vous voulez analyser.</li>
+          <li><strong>Commencez à taper</strong> le rythme en cliquant sur le bouton <strong>TAP</strong> ou en appuyant sur la <strong>barre d'espace</strong> en rythme avec la musique.</li>
+          <li><strong>Regardez la valeur BPM</strong> — après 4 à 8 tapes, l'affichage se stabilise.</li>
+          <li><strong>Consultez le genre</strong> suggéré automatiquement selon la plage de tempo.</li>
+          <li><strong>Réinitialisez</strong> avec le bouton Reset ou continuez à taper pour une nouvelle section.</li>
+        </ol>
+
+        <h2>Conseils pour une détection précise du tempo</h2>
+        <ul>
+          <li><strong>Tapez sur chaque temps fort</strong>, pas sur chaque note.</li>
+          <li><strong>Tapez au moins 8 à 12 fois</strong> pour une meilleure précision.</li>
+          <li><strong>Évitez les doubles tapes</strong> — réinitialisez et recommencez si nécessaire.</li>
+          <li><strong>La LED du métronome</strong> clignote en rythme avec vos tapes pour un retour visuel immédiat.</li>
+        </ul>
+
+        <h2>Plages de BPM par genre musical</h2>
+        <table style="width:100%; border-collapse:collapse; margin:1rem 0;">
+          <tr><th style="padding:0.5rem 1rem; text-align:left;">Genre</th><th style="padding:0.5rem 1rem; text-align:left;">Plage BPM</th></tr>
+          <tr><td style="padding:0.5rem 1rem;">Dub / Reggae</td><td style="padding:0.5rem 1rem;">60–90</td></tr>
+          <tr><td style="padding:0.5rem 1rem;">Hip Hop / R&amp;B</td><td style="padding:0.5rem 1rem;">60–100</td></tr>
+          <tr><td style="padding:0.5rem 1rem;">Pop / Rock</td><td style="padding:0.5rem 1rem;">100–140</td></tr>
+          <tr><td style="padding:0.5rem 1rem;">House / EDM</td><td style="padding:0.5rem 1rem;">120–140</td></tr>
+          <tr><td style="padding:0.5rem 1rem;">Techno / Trance</td><td style="padding:0.5rem 1rem;">130–160</td></tr>
+          <tr><td style="padding:0.5rem 1rem;">Drum &amp; Bass / Jungle</td><td style="padding:0.5rem 1rem;">160–180</td></tr>
+        </table>
+      </div>
+    </article>
+
+    <section itemscope itemtype="https://schema.org/FAQPage" style="margin-top:2rem;">
+      <h2>Questions fréquentes (FAQ)</h2>
+
+      <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <h3 itemprop="name">À quoi sert un compteur BPM ?</h3>
+        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <div itemprop="text">Un compteur BPM (outil tap tempo) mesure le tempo d'une chanson en battements par minute. Musiciens, DJs, producteurs et danseurs l'utilisent pour identifier le tempo des morceaux afin de les mixer, les répéter ou les analyser.</div>
+        </div>
+      </div>
+
+      <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <h3 itemprop="name">Le compteur BPM est-il gratuit ?</h3>
+        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <div itemprop="text">Absolument. Le compteur BPM sur tap-tempo.net est entièrement gratuit, sans inscription, sans frais cachés et sans limite d'utilisation. Il est financé par des publicités discrètes.</div>
+        </div>
+      </div>
+
+      <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <h3 itemprop="name">Puis-je utiliser le BPM counter hors ligne ?</h3>
+        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <div itemprop="text">Oui ! Une fois la page chargée, le compteur BPM fonctionne entièrement dans votre navigateur via JavaScript. Aucune connexion Internet n'est nécessaire pour taper et mesurer le BPM.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="cross-links">
+        <strong>🇫🇷 Outils gratuits en ligne :</strong>
+        <a href="https://pseudo-generator.com">Pseudo Generator</a> •
+        <a href="https://maze-creator.com">Maze Generator</a> •
+        <a href="https://deadline-calculator.com">Deadline Calculator</a> •
+        <a href="https://tap-tempo.net/">BPM Counter</a> •
+        <a href="https://actual-ruler.com">Actual Ruler</a> •
+        <a href="https://font-picker.com">Font Picker</a> •
+        <a href="https://check-my-password.com">Password Check</a> •
+        <a href="https://color-palette.net">Color Palette</a> •
+        <a href="https://cover-letter-generator.com">Cover Letter Generator</a>
+      </div>
+      <div class="footer-links">
+        <a href="/tools/note-frequencies">Note → Fréquence</a>
+        <a href="/legal/mentions-legales">Mentions légales</a>
+        <a href="/legal/confidentialite">Confidentialité</a>
+        <a href="/legal/terms">CGU</a>
+      </div>
+      <div class="footer-copy">&copy; 2026 BPM Counter. Tous droits réservés.</div>
+    </div>
+  </footer>
+</body>
+</html>

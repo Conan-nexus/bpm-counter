@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Use a BPM Counter (Tap Tempo) — Complete Guide</title>
+  <meta name="description" content="Learn how to use a BPM counter (tap tempo tool) to find the tempo of any song. Step-by-step guide with tips for accurate BPM detection." />
+  <meta name="keywords" content="how to use BPM counter, tap tempo guide, find BPM of song, beats per minute tutorial, tempo finder guide" />
+  <meta name="author" content="Conan Holding" />
+  <meta name="google-adsense-account" content="ca-pub-3353013606252128">
+  <meta property="og:title" content="How to Use a BPM Counter (Tap Tempo) — Complete Guide" />
+  <meta property="og:description" content="Learn how to use our tap tempo BPM counter to find the tempo of any song." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://tap-tempo.net/guide/how-to-use-tap-tempo" />
+  <meta property="og:locale" content="en_US" />
+  <link rel="canonical" href="https://tap-tempo.net/guide/how-to-use-tap-tempo" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3353013606252128" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="lang-switcher">
+    <button onclick="location.href='comment-utiliser-tap-tempo'" class="lang-btn" title="Français">🇫🇷</button>
+    <button onclick="location.href='how-to-use-tap-tempo'" class="lang-btn" title="English">🇬🇧</button>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="logo"><span class="logo-icon">🎵</span><span>BPM Counter</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/tools/note-frequencies">Note → Frequency</a></li>
+          <li><a href="/guide/how-to-use-tap-tempo">Guide</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content" style="max-width: 800px;">
+    <article itemscope itemtype="https://schema.org/Article">
+      <meta itemprop="headline" content="How to Use a BPM Counter (Tap Tempo) — Complete Guide" />
+      <meta itemprop="author" content="Conan Holding" />
+      <meta itemprop="datePublished" content="2026-12-01" />
+
+      <h1 itemprop="headline">How to Use a BPM Counter (Tap Tempo Tool)</h1>
+      <p class="bpm-subtitle">A complete guide to finding the tempo of any song using our free BPM counter.</p>
+
+      <div itemprop="articleBody">
+        <h2>What Is a BPM Counter?</h2>
+        <p>A BPM (Beats Per Minute) counter, also called a <strong>tap tempo</strong> tool, lets you find the tempo of a song by simply tapping along to its beat. Each time you tap (on a button or the space bar), the tool measures the time interval between taps and calculates the average BPM. This is the fastest and most intuitive way to determine a song's tempo without any specialized equipment.</p>
+        <p>Our free online BPM counter works instantly in your browser — no downloads, no registration. It also includes a note-to-frequency converter and genre detection to help you identify musical styles based on tempo range.</p>
+
+        <h2>How to Find a Song's BPM (Step by Step)</h2>
+        <ol>
+          <li><strong>Open the BPM counter</strong> at <a href="https://tap-tempo.net">tap-tempo.net</a>.</li>
+          <li><strong>Listen to the track</strong> you want to analyze. Play it on another device or from memory.</li>
+          <li><strong>Start tapping</strong> the beat by clicking the <strong>TAP button</strong> or pressing the <strong>Space bar</strong> in rhythm with the music.</li>
+          <li><strong>Watch the BPM value</strong> — after 4–8 taps the display stabilizes. The more you tap, the more accurate the average becomes.</li>
+          <li><strong>Read the genre suggestion</strong>. Our tool automatically detects the likely musical genre based on the tempo range (e.g., 60–80 BPM for hip hop, 120–140 BPM for house).</li>
+          <li><strong>Reset</strong> with the Reset button or continue tapping for a new section.</li>
+        </ol>
+
+        <h2>Tips for Accurate Tempo Detection</h2>
+        <ul>
+          <li><strong>Tap on every beat</strong>, not on every note. Focus on the main pulse (usually the kick drum or hi-hat).</li>
+          <li><strong>Tap for 8–12 taps minimum</strong>. The average BPM becomes more precise with more data points.</li>
+          <li><strong>Avoid double-tapping</strong> — if you tap too fast or too slow, reset and start over.</li>
+          <li><strong>Use a consistent tempo reference</strong> — compare your result with the track's known BPM by searching online.</li>
+          <li><strong>The visual metronome LED</strong> flashes in time with your taps, giving immediate visual feedback.</li>
+        </ul>
+
+        <h2>Common BPM Ranges by Genre</h2>
+        <table style="width:100%; border-collapse:collapse; margin:1rem 0;">
+          <tr style="border-bottom:1px solid #2a2a3a;"><th style="padding:0.75rem 1rem; text-align:left; color:#a0a0b8;">Genre</th><th style="padding:0.75rem 1rem; text-align:left; color:#a0a0b8;">BPM Range</th></tr>
+          <tr style="border-bottom:1px solid #2a2a3a;"><td style="padding:0.5rem 1rem;">Dub / Reggae</td><td style="padding:0.5rem 1rem;">60–90</td></tr>
+          <tr style="border-bottom:1px solid #2a2a3a;"><td style="padding:0.5rem 1rem;">Hip Hop / R&amp;B</td><td style="padding:0.5rem 1rem;">60–100</td></tr>
+          <tr style="border-bottom:1px solid #2a2a3a;"><td style="padding:0.5rem 1rem;">Pop / Rock</td><td style="padding:0.5rem 1rem;">100–140</td></tr>
+          <tr style="border-bottom:1px solid #2a2a3a;"><td style="padding:0.5rem 1rem;">House / EDM</td><td style="padding:0.5rem 1rem;">120–140</td></tr>
+          <tr style="border-bottom:1px solid #2a2a3a;"><td style="padding:0.5rem 1rem;">Techno / Trance</td><td style="padding:0.5rem 1rem;">130–160</td></tr>
+          <tr><td style="padding:0.5rem 1rem;">Drum &amp; Bass / Jungle</td><td style="padding:0.5rem 1rem;">160–180</td></tr>
+        </table>
+
+        <h2>What About Note Frequencies?</h2>
+        <p>If you need to convert musical notes to their corresponding frequencies (e.g., A4 = 440 Hz), use our <a href="/tools/note-frequencies">Note → Frequency converter</a>. It lists every note across octaves with exact frequencies in Hz.</p>
+      </div>
+    </article>
+
+    <section itemscope itemtype="https://schema.org/FAQPage" style="margin-top:2rem;">
+      <h2>Frequently Asked Questions</h2>
+
+      <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <h3 itemprop="name">What is a BPM counter used for?</h3>
+        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <div itemprop="text">A BPM counter (tap tempo tool) is used to measure the tempo of a song in beats per minute. Musicians, DJs, producers, and dancers use it to identify the tempo of tracks for mixing, practicing, or analyzing music.</div>
+        </div>
+      </div>
+
+      <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <h3 itemprop="name">How accurate is the tap tempo method?</h3>
+        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <div itemprop="text">With 8–12 consistent taps, the BPM counter is typically accurate to within ±2 BPM. For best results, tap steadily on every beat. The more taps you provide, the more precise the average becomes.</div>
+        </div>
+      </div>
+
+      <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <h3 itemprop="name">Can I use the BPM counter without internet?</h3>
+        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <div itemprop="text">Yes! Once the page is loaded, the BPM counter works entirely in your browser using JavaScript. No internet connection is needed to tap and measure BPM, though ads and cross-links require connectivity.</div>
+        </div>
+      </div>
+
+      <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <h3 itemprop="name">Is the BPM counter free?</h3>
+        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <div itemprop="text">Absolutely. The BPM counter at tap-tempo.net is completely free to use, with no registration, no hidden fees, and no usage limits. It is supported by unobtrusive ads.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="cross-links">
+        <strong>🇬🇧 Free Online Tools:</strong>
+        <a href="https://pseudo-generator.com">Pseudo Generator</a> •
+        <a href="https://maze-creator.com">Maze Generator</a> •
+        <a href="https://deadline-calculator.com">Deadline Calculator</a> •
+        <a href="https://tap-tempo.net/">BPM Counter</a> •
+        <a href="https://actual-ruler.com">Actual Ruler</a> •
+        <a href="https://font-picker.com">Font Picker</a> •
+        <a href="https://check-my-password.com">Password Check</a> •
+        <a href="https://color-palette.net">Color Palette</a> •
+        <a href="https://cover-letter-generator.com">Cover Letter Generator</a>
+      </div>
+      <div class="footer-links">
+        <a href="/tools/note-frequencies">Note → Frequency</a>
+        <a href="/legal/mentions-legales">Legal Notice</a>
+        <a href="/legal/confidentialite">Privacy Policy</a>
+        <a href="/legal/terms">Terms &amp; Conditions</a>
+      </div>
+      <div class="footer-copy">&copy; 2026 BPM Counter. All rights reserved.</div>
+    </div>
+  </footer>
+</body>
+</html>
