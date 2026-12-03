@@ -13,6 +13,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://tap-tempo.net/guide/how-to-use-tap-tempo" />
   <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://tap-tempo.net/img/logo.png" />
   <link rel="canonical" href="https://tap-tempo.net/guide/how-to-use-tap-tempo" />
   <link rel="stylesheet" href="../css/style.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3353013606252128" crossorigin="anonymous"></script>
@@ -25,7 +26,7 @@
 
   <header class="site-header">
     <div class="header-inner">
-      <a href="/" class="logo"><span class="logo-icon">🎵</span><span>BPM Counter</span></a>
+      <a href="/" class="logo"><img src="/img/logo.png" alt="Tap Tempo" class="logo-img"> Tap Tempo</a>
       <nav>
         <ul class="nav-links">
           <li><a href="/tools/note-frequencies">Note → Frequency</a></li>
@@ -124,7 +125,7 @@
         <a href="https://pseudo-generator.com">Pseudo Generator</a> •
         <a href="https://maze-creator.com">Maze Generator</a> •
         <a href="https://deadline-calculator.com">Deadline Calculator</a> •
-        <a href="https://tap-tempo.net/">BPM Counter</a> •
+        <a href="https://tap-tempo.net/">Tap Tempo</a> •
         <a href="https://actual-ruler.com">Actual Ruler</a> •
         <a href="https://font-picker.com">Font Picker</a> •
         <a href="https://check-my-password.com">Password Check</a> •
@@ -137,7 +138,7 @@
         <a href="/legal/confidentialite">Privacy Policy</a>
         <a href="/legal/terms">Terms &amp; Conditions</a>
       </div>
-      <div class="footer-copy">&copy; 2026 BPM Counter. All rights reserved.</div>
+      <div class="footer-copy">&copy; 2026 Tap Tempo. All rights reserved.</div>
     </div>
   </footer>
 </body>

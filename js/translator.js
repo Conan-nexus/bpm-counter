@@ -1,5 +1,5 @@
 /**
- * BPM Counter — Bilingual Translator (FR/EN)
+ * Tap Tempo — Bilingual Translator (FR/EN)
  * Vanilla JS — No dependencies
  */
 (function() {
@@ -7,7 +7,7 @@
 
   const translations = {
     fr: {
-      siteTitle: "BPM Counter — Tap Tempo",
+      siteTitle: "Tap Tempo — Compteur BPM",
       tap: "TAP",
       reset: "Réinitialiser",
       bpm: "BPM",
@@ -24,7 +24,7 @@
       privacy: "Confidentialité",
       contact: "Contact",
       ad: "Publicité",
-      copy: "© 2026 BPM Counter",
+      copy: "© 2026 Tap Tempo",
       // Genre labels
       ballad: "Ballade",
       pop: "Pop",
@@ -33,31 +33,31 @@
       dnb: "Drum & Bass",
       hardcore: "Hardcore",
       // How-to
-      howto_title: "Comment utiliser un BPM Counter (Tap Tempo)",
-      howto_intro: "Notre <strong>BPM counter</strong> gratuit vous permet de trouver le tempo de n'importe quelle chanson en tapant en rythme. Voici comment l'utiliser :",
-      howto_step1: "<strong>Ouvrez l'outil</strong> — le BPM counter est prêt à l'emploi sur cette page.",
+      howto_title: "Comment utiliser Tap Tempo (Compteur BPM)",
+      howto_intro: "Notre <strong>compteur BPM</strong> gratuit vous permet de trouver le tempo de n'importe quelle chanson en tapant en rythme. Voici comment l'utiliser :",
+      howto_step1: "<strong>Ouvrez l'outil</strong> — le compteur BPM est prêt à l'emploi sur cette page.",
       howto_step2: "<strong>Commencez à taper</strong> — cliquez sur le bouton TAP ou appuyez sur la <strong>barre d'espace</strong> en rythme avec la musique.",
       howto_step3: "<strong>Regardez la valeur BPM</strong> — après 4 à 8 taps, la lecture se stabilise. Plus vous tapez, plus la moyenne est précise.",
       howto_step4: "<strong>Lisez la suggestion de genre</strong> — l'outil détecte le genre musical en fonction de la plage de tempo.",
       howto_step5: "<strong>Réinitialisez et répétez</strong> — utilisez le bouton Réinitialiser pour mesurer le BPM d'une nouvelle chanson.",
       // FAQ
       faq_title: "Foire Aux Questions",
-      faq_q1: "À quoi sert un BPM counter ?",
-      faq_a1: "Un BPM counter (tap tempo) mesure le tempo d'une chanson en battements par minute. Musiciens, DJ et producteurs l'utilisent pour identifier les tempos lors du mixage et de l'analyse.",
+      faq_q1: "À quoi sert un compteur BPM ?",
+      faq_a1: "Un compteur BPM (tap tempo) mesure le tempo d'une chanson en battements par minute. Musiciens, DJ et producteurs l'utilisent pour identifier les tempos lors du mixage et de l'analyse.",
       faq_q2: "Quelle est la précision de la méthode tap tempo ?",
-      faq_a2: "Avec 8 à 12 taps réguliers, le BPM counter est précis à ±2 BPM près. Tapez régulièrement sur chaque temps pour obtenir les meilleurs résultats.",
-      faq_q3: "Le BPM counter est-il gratuit ?",
+      faq_a2: "Avec 8 à 12 taps réguliers, le compteur BPM est précis à ±2 BPM près. Tapez régulièrement sur chaque temps pour obtenir les meilleurs résultats.",
+      faq_q3: "Le compteur BPM est-il gratuit ?",
       faq_a3: "Oui, il est totalement gratuit, sans inscription ni limite d'utilisation. Soutenu par des publicités discrètes.",
       // Cross-links
       tools: "🇫🇷 Outils gratuits en ligne :",
       pseudoGen: "Pseudo Generator",
       mazeGen: "Maze Generator",
       deadlineCalc: "Deadline Calculator",
-      bpmHere: "BPM Counter",
+      bpmHere: "Tap Tempo",
       terms: "CGU",
     },
     en: {
-      siteTitle: "BPM Counter — Tap Tempo Tool",
+      siteTitle: "Tap Tempo — BPM Counter",
       tap: "TAP",
       reset: "Reset",
       bpm: "BPM",
@@ -74,7 +74,7 @@
       privacy: "Privacy Policy",
       contact: "Contact",
       ad: "Advertisement",
-      copy: "© 2026 BPM Counter",
+      copy: "© 2026 Tap Tempo",
       ballad: "Ballad",
       pop: "Pop",
       rock: "Rock",
@@ -82,26 +82,26 @@
       dnb: "Drum & Bass",
       hardcore: "Hardcore",
       // How-to
-      howto_title: "How to Use a BPM Counter (Tap Tempo Tool)",
-      howto_intro: "Our free <strong>BPM counter</strong> lets you find the tempo of any song by tapping along to the beat. Here's how to use it:",
-      howto_step1: "<strong>Open the tool</strong> — the BPM counter is ready to use right here on this page.",
+      howto_title: "How to Use Tap Tempo (BPM Counter)",
+      howto_intro: "Our free <strong>tap tempo tool</strong> lets you find the tempo of any song by tapping along to the beat. Here's how to use it:",
+      howto_step1: "<strong>Open the tool</strong> — the tap tempo tool is ready to use right here on this page.",
       howto_step2: "<strong>Start tapping</strong> — click the TAP button or press the <strong>Space bar</strong> in rhythm with the music.",
       howto_step3: "<strong>Watch the BPM value</strong> — after 4-8 taps the reading stabilizes. The more you tap, the more accurate the average.",
       howto_step4: "<strong>Read the genre suggestion</strong> — the tool detects the musical genre based on tempo range.",
       howto_step5: "<strong>Reset and repeat</strong> — use the Reset button to measure a new song's BPM.",
       // FAQ
       faq_title: "Frequently Asked Questions",
-      faq_q1: "What is a BPM counter used for?",
-      faq_a1: "A BPM counter (tap tempo tool) measures the tempo of a song in beats per minute. Musicians, DJs, and producers use it to identify tempos for mixing and analysis.",
+      faq_q1: "What is a tap tempo tool used for?",
+      faq_a1: "A tap tempo tool measures the tempo of a song in beats per minute. Musicians, DJs, and producers use it to identify tempos for mixing and analysis.",
       faq_q2: "How accurate is the tap tempo method?",
       faq_a2: "With 8-12 consistent taps, the BPM counter is accurate to within ±2 BPM. Tap steadily on every beat for best results.",
-      faq_q3: "Is the BPM counter free?",
+      faq_q3: "Is the tap tempo tool free?",
       faq_a3: "Yes, it is completely free with no registration or usage limits. Supported by unobtrusive ads.",
       tools: "🇬🇧 Free Online Tools:",
       pseudoGen: "Pseudo Generator",
       mazeGen: "Maze Generator",
       deadlineCalc: "Deadline Calculator",
-      bpmHere: "BPM Counter",
+      bpmHere: "Tap Tempo",
       terms: "Terms &amp; Conditions",
     }
   };
