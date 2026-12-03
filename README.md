@@ -13,7 +13,3 @@ Find the BPM of any song by tapping — precise, instant, free.
 - Bilingual FR/EN
 
 Built with vanilla HTML/CSS/JS — everything runs client-side.
-
-## Product Hunt
-
-🚀 [View on Product Hunt](https://www.producthunt.com/)
