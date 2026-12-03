@@ -1,2 +1,7 @@
-# Ghost route redirect — legal pages
-/legal/privacy  /legal/confidentialite  301
+# Ghost routes → 404
+/legal/contact.html /404.html 404
+/legal/contact /404.html 404
+/legal/privacy1 /404.html 404
+
+# Legal redirect
+/legal/privacy /legal/confidentialite 301
