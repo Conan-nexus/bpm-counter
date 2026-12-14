@@ -812,4 +812,63 @@ footer .ad-placeholder {
   .nav-links a {
     font-size: 0.72rem;
   }
+
+/* --- Content Sections --- */
+.content-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+}
+
+.content-section h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  color: var(--text, #1e293b);
+  text-align: center;
+}
+
+.content-section > p {
+  max-width: 720px;
+  margin: 0 auto 2rem;
+  text-align: center;
+  color: var(--text-light, #64748b);
+  line-height: 1.7;
+  font-size: 1.05rem;
+}
+
+.tips-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.tip-item {
+  background: var(--card-bg, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  border-left: 4px solid var(--primary, #3b82f6);
+}
+
+.tip-item h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  color: var(--text, #1e293b);
+}
+
+.tip-item p {
+  font-size: 0.95rem;
+  color: var(--text-light, #64748b);
+  line-height: 1.6;
+}
+
+@media (min-width: 640px) {
+  .tips-list { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 900px) {
+  .content-section h2 { font-size: 2rem; }
 }
