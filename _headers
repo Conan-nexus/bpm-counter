@@ -1,0 +1,3 @@
+# Fix content-type for extensionless blog pages
+/blog/*
+  Content-Type: text/html
