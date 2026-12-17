@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="metronome">Metronome — Free Online Metronome | Tap Tempo</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3353013606252128" crossorigin="anonymous"></script>
+  <meta name="description" content="Free online metronome with Web Audio API. Tap tempo, BPM slider, time signature selector, and visual beat indicator. Practice music with accurate tempo control." />
+  <meta name="keywords" content="metronome, online metronome, tap tempo, BPM, music practice, beat indicator, free metronome" />
+  <meta name="author" content="Conan Holding" />
+  <meta name="google-adsense-account" content="ca-pub-3353013606252128">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Free Online Metronome — Tap Tempo" />
+  <meta property="og:description" content="Free online metronome with Web Audio API. Tap tempo, BPM slider, and visual beat indicator for musicians." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tap-tempo.net/tools/metronome" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://tap-tempo.net/img/logo.png" />
+
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://tap-tempo.net/tools/metronome" />
+  <link rel="stylesheet" href="../../css/style.css" />
+
+  <style>
+    /* ====== METRONOME TOOL STYLES ====== */
+    .metronome-container {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    .metronome-container h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary, #e0e0e0);
+    }
+
+    .metronome-subtitle {
+      color: var(--text-muted, #999);
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+
+    /* BPM Display */
+    .bpm-display {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .bpm-display .bpm-value {
+      font-size: 4rem;
+      font-weight: 700;
+      color: var(--accent, #4fc3f7);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .bpm-display .bpm-label {
+      font-size: 1.2rem;
+      color: var(--text-muted, #999);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Beat Indicator */
+    .beat-indicator-wrapper {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      min-height: 3rem;
+    }
+
+    .beat-dot {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: var(--bg-tertiary, #333);
+      transition: background 0.05s, transform 0.05s;
+    }
+
+    .beat-dot.active {
+      background: var(--accent, #4fc3f7);
+      transform: scale(1.2);
+    }
+
+    .beat-dot.accent {
+      background: #ff7043;
+      transform: scale(1.4);
+    }
+
+    /* Measure Counter */
+    .measure-counter {
+      font-size: 1.2rem;
+      color: var(--text-muted, #999);
+      margin-bottom: 1.5rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.5rem;
+    }
+
+    .measure-counter .current-beat {
+      color: var(--accent, #4fc3f7);
+      font-weight: 700;
+    }
+
+    /* BPM Slider */
+    .bpm-slider-container {
+      margin-bottom: 1.5rem;
+    }
+
+    .bpm-slider-container input[type="range"] {
+      width: 100%;
+      max-width: 400px;
+      height: 8px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: var(--bg-tertiary, #333);
+      border-radius: 4px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .bpm-slider-container input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent, #4fc3f7);
+      cursor: pointer;
+      border: 2px solid var(--bg-primary, #1a1a2e);
+    }
+
+    .bpm-slider-container input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent, #4fc3f7);
+      cursor: pointer;
+      border: 2px solid var(--bg-primary, #1a1a2e);
+    }
+
+    /* BPM Buttons Row */
+    .bpm-buttons {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .bpm-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--accent, #4fc3f7);
+      background: transparent;
+      color: var(--accent, #4fc3f7);
+      font-size: 1.5rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .bpm-btn:hover {
+      background: var(--accent, #4fc3f7);
+      color: var(--bg-primary, #1a1a2e);
+    }
+
+    .bpm-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Control Buttons */
+    .control-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .met-start-btn {
+      min-width: 140px;
+      padding: 0.9rem 2rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .met-start-btn.start {
+      background: #4caf50;
+      color: #fff;
+    }
+
+    .met-start-btn.start:hover {
+      background: #43a047;
+    }
+
+    .met-start-btn.stop {
+      background: #f44336;
+      color: #fff;
+    }
+
+    .met-start-btn.stop:hover {
+      background: #e53935;
+    }
+
+    .met-start-btn:active {
+      transform: scale(0.97);
+    }
+
+    .met-tap-btn {
+      min-width: 100px;
+      padding: 0.9rem 1.5rem;
+      border: 2px solid var(--accent, #4fc3f7);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--accent, #4fc3f7);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .met-tap-btn:hover {
+      background: var(--accent, #4fc3f7);
+      color: var(--bg-primary, #1a1a2e);
+    }
+
+    .met-tap-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Time Signature */
+    .time-sig-container {
+      margin-bottom: 1.5rem;
+    }
+
+    .time-sig-container label {
+      display: block;
+      color: var(--text-muted, #999);
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .time-sig-select {
+      padding: 0.6rem 1.2rem;
+      border: 2px solid var(--bg-tertiary, #333);
+      border-radius: 6px;
+      background: var(--bg-secondary, #222);
+      color: var(--text-primary, #e0e0e0);
+      font-size: 1rem;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .time-sig-select:focus {
+      border-color: var(--accent, #4fc3f7);
+    }
+
+    /* BPM Reference Table */
+    .bpm-reference {
+      max-width: 600px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .bpm-reference h3 {
+      color: var(--text-primary, #e0e0e0);
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+
+    .bpm-reference table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .bpm-reference th,
+    .bpm-reference td {
+      padding: 0.5rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--bg-tertiary, #333);
+    }
+
+    .bpm-reference th {
+      color: var(--text-muted, #999);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .bpm-reference td {
+      color: var(--text-primary, #e0e0e0);
+    }
+
+    .bpm-reference tr:hover td {
+      background: var(--bg-tertiary, #333);
+    }
+
+    /* SEO Content */
+    .seo-content-met {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .seo-content-met h2 {
+      color: var(--text-primary, #e0e0e0);
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+
+    .seo-content-met p {
+      color: var(--text-secondary, #bbb);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+
+    .seo-content-met h3 {
+      color: var(--text-primary, #e0e0e0);
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====== LANGUAGE SWITCHER ====== -->
+  <div class="lang-switcher">
+    <button onclick="BPMlang.setLang('fr')" class="lang-btn" title="Français">🇫🇷</button>
+    <button onclick="BPMlang.setLang('en')" class="lang-btn" title="English">🇬🇧</button>
+  </div>
+
+  <!-- ====== HEADER ====== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <img src="/img/logo.png" alt="Tap Tempo" class="logo-img">
+        <span>Tap Tempo</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/tools/note-frequencies" data-i18n="noteFreq">Note → Frequency</a></li>
+          <li><a href="/tools/metronome" data-i18n="metronome">Metronome</a></li>
+          <li><a href="/blog/" data-i18n="blog_link">Blog</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ====== MAIN ====== -->
+  <main class="main-content">
+    <div class="metronome-container">
+      <h1 data-i18n="met_h1">Free Online Metronome</h1>
+      <p class="metronome-subtitle" data-i18n="met_beat">Tap or slide to set the tempo</p>
+
+      <!-- BPM Display -->
+      <div class="bpm-display">
+        <span class="bpm-value" id="metBpmValue">120</span>
+        <span class="bpm-label" data-i18n="met_bpm">BPM</span>
+      </div>
+
+      <!-- Beat Indicator -->
+      <div class="beat-indicator-wrapper" id="beatIndicator"></div>
+
+      <!-- Measure Counter -->
+      <div class="measure-counter" id="measureCounter">
+        <span class="current-beat" id="currentBeat">1</span>
+        <span>/</span>
+        <span id="totalBeats">4</span>
+      </div>
+
+      <!-- BPM Slider -->
+      <div class="bpm-slider-container">
+        <input type="range" id="bpmSlider" min="20" max="300" value="120" step="1" />
+      </div>
+
+      <!-- +/- Buttons -->
+      <div class="bpm-buttons">
+        <button class="bpm-btn" id="bpmDec" title="−10 BPM">−</button>
+        <button class="bpm-btn" id="bpmInc" title="+10 BPM">+</button>
+      </div>
+
+      <!-- Control Buttons -->
+      <div class="control-buttons">
+        <button class="met-start-btn start" id="metStartBtn" data-i18n="met_start">Start</button>
+        <button class="met-tap-btn" id="metTapBtn" data-i18n="met_tap">TAP</button>
+      </div>
+
+      <!-- Time Signature -->
+      <div class="time-sig-container">
+        <label for="timeSigSelect" data-i18n="met_time_sig">Time Signature</label>
+        <select id="timeSigSelect" class="time-sig-select">
+          <option value="2/4">2/4</option>
+          <option value="3/4">3/4</option>
+          <option value="4/4" selected>4/4</option>
+          <option value="6/8">6/8</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- BPM Reference Table -->
+    <div class="bpm-reference">
+      <h3>BPM Reference — Common Tempos</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Tempo</th>
+            <th>BPM Range</th>
+            <th>Genre / Style</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Largo</td><td>40–60</td><td>Classical, Slow Ballads</td></tr>
+          <tr><td>Adagio</td><td>60–80</td><td>Slow Pop, R&amp;B</td></tr>
+          <tr><td>Andante</td><td>80–100</td><td>Walking Pace, Pop</td></tr>
+          <tr><td>Moderato</td><td>100–120</td><td>Pop, Rock, Country</td></tr>
+          <tr><td>Allegro</td><td>120–140</td><td>Rock, Indie, Dance</td></tr>
+          <tr><td>Vivace</td><td>140–160</td><td>House, Disco</td></tr>
+          <tr><td>Presto</td><td>160–200</td><td>Metal, Techno, Drum &amp; Bass</td></tr>
+          <tr><td>Prestissimo</td><td>200–300</td><td>Speedcore, Extreme Metal</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ====== HOW-TO SECTION ====== -->
+    <section class="seo-content-met" itemscope itemtype="https://schema.org/Article">
+      <meta itemprop="headline" content="How to Use a Metronome for Music Practice" />
+      <meta itemprop="author" content="Conan Holding" />
+      <meta itemprop="datePublished" content="2026-12-17" />
+
+      <h2 itemprop="headline" data-i18n="met_howto_title">How to Use a Metronome</h2>
+      <p data-i18n="met_howto_text">A metronome helps you maintain a steady tempo during music practice.</p>
+
+      <ol>
+        <li><strong>Set the BPM</strong> — Use the slider or +/- buttons to choose your tempo (20–300 BPM).</li>
+        <li><strong>Choose a time signature</strong> — Select 2/4, 3/4, 4/4, or 6/8 to match your piece.</li>
+        <li><strong>Tap the tempo</strong> — Click the TAP button in rhythm to automatically set the BPM.</li>
+        <li><strong>Press Start</strong> — The metronome begins clicking on each beat. Beat 1 is accented.</li>
+        <li><strong>Practice</strong> — Watch the visual beat indicator and play along. Start slow and increase gradually.</li>
+      </ol>
+
+      <h3 data-i18n="met_faq_q1">What is a metronome?</h3>
+      <p data-i18n="met_faq_a1">A metronome produces a regular click at a set BPM (beats per minute) to help musicians play in time.</p>
+
+      <h3 data-i18n="met_faq_q2">How do I choose the right BPM?</h3>
+      <p data-i18n="met_faq_a2">Start slow (60-80 BPM) and gradually increase as you master the piece.</p>
+    </section>
+  </main>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+
+      <!-- CROSS-LINKS SEO -->
+      <div class="cross-links">
+        <strong data-i18n="tools">🇬🇧 Free Online Tools:</strong>
+        <a href="https://pseudo-generator.com">Pseudo Generator</a> •
+        <a href="https://maze-creator.com">Maze Generator</a> •
+        <a href="https://deadline-calculator.com">Deadline Calculator</a> •
+        <a href="https://tap-tempo.net/">Tap Tempo</a> •
+        <a href="https://actual-ruler.com">Actual Ruler</a> •
+        <a href="https://font-picker.com">Font Picker</a> •
+        <a href="https://check-my-password.com">Password Check</a> •
+        <a href="https://color-palette.net">Color Palette</a> •
+        <a href="https://cover-letter-generator.com">Cover Letter Generator</a>
+      </div>
+
+      <!-- AdSense placeholder -->
+      <div class="ad-placeholder">
+        <!-- Google AdSense — Responsive Footer Ad -->
+        <span data-i18n="ad">Advertisement</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="/tools/metronome" data-i18n="metronome">Metronome</a>
+        <a href="/tools/note-frequencies" data-i18n="noteFreq">Note → Frequency</a>
+        <a href="/legal/mentions-legales" data-i18n="legalNotice">Legal Notice</a>
+        <a href="/legal/confidentialite" data-i18n="privacy">Privacy Policy</a>
+        <a href="/legal/terms" data-i18n="terms">Terms &amp; Conditions</a>
+      </div>
+      <div class="footer-copy" data-i18n="copy">
+        &copy; 2026 Tap Tempo. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/translator.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ====== DOM REFS ======
+      const bpmSlider = document.getElementById('bpmSlider');
+      const bpmValue = document.getElementById('metBpmValue');
+      const bpmInc = document.getElementById('bpmInc');
+      const bpmDec = document.getElementById('bpmDec');
+      const metStartBtn = document.getElementById('metStartBtn');
+      const metTapBtn = document.getElementById('metTapBtn');
+      const beatIndicator = document.getElementById('beatIndicator');
+      const currentBeatSpan = document.getElementById('currentBeat');
+      const totalBeatsSpan = document.getElementById('totalBeats');
+      const timeSigSelect = document.getElementById('timeSigSelect');
+      const measureCounter = document.getElementById('measureCounter');
+
+      // ====== STATE ======
+      let bpm = 120;
+      let isRunning = false;
+      let timerId = null;
+      let currentBeat = 0; // 0-indexed within measure
+      let beatsPerMeasure = 4;
+      let tapTimes = [];
+      let lastTapTime = 0;
+
+      // ====== WEB AUDIO API ======
+      let audioCtx = null;
+
+      function getAudioCtx() {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      }
+
+      function playClick(accent) {
+        try {
+          const ctx = getAudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.frequency.value = accent ? 1200 : 800;
+          osc.type = 'sine';
+          gain.gain.setValueAtTime(accent ? 0.8 : 0.5, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.08);
+        } catch (e) {
+          // Audio not available
+        }
+      }
+
+      // ====== BEAT INDICATOR ======
+      function buildBeatDots(count) {
+        beatIndicator.innerHTML = '';
+        for (let i = 0; i < count; i++) {
+          const dot = document.createElement('div');
+          dot.className = 'beat-dot' + (i === 0 ? ' accent' : '');
+          dot.dataset.index = i;
+          beatIndicator.appendChild(dot);
+        }
+      }
+
+      function updateBeatDisplay(beatIndex) {
+        const dots = beatIndicator.querySelectorAll('.beat-dot');
+        dots.forEach((dot, i) => {
+          dot.classList.remove('active');
+          if (i === beatIndex) {
+            dot.classList.add('active');
+          }
+        });
+        currentBeatSpan.textContent = beatIndex + 1;
+      }
+
+      function clearBeatDisplay() {
+        const dots = beatIndicator.querySelectorAll('.beat-dot');
+        dots.forEach(dot => dot.classList.remove('active'));
+        currentBeatSpan.textContent = '1';
+      }
+
+      // ====== TIME SIGNATURE ======
+      function updateTimeSignature() {
+        const val = timeSigSelect.value;
+        beatsPerMeasure = parseInt(val.split('/')[0], 10);
+        totalBeatsSpan.textContent = beatsPerMeasure;
+        buildBeatDots(beatsPerMeasure);
+        currentBeat = 0;
+        updateBeatDisplay(0);
+      }
+
+      timeSigSelect.addEventListener('change', updateTimeSignature);
+
+      // ====== BPM SLIDER ======
+      function updateBpmFromSlider() {
+        bpm = parseInt(bpmSlider.value, 10);
+        bpmValue.textContent = bpm;
+        if (isRunning) {
+          restartMetronome();
+        }
+      }
+
+      bpmSlider.addEventListener('input', updateBpmFromSlider);
+
+      // ====== +/- BUTTONS ======
+      function changeBpm(delta) {
+        let newVal = bpm + delta;
+        newVal = Math.max(20, Math.min(300, newVal));
+        bpm = newVal;
+        bpmSlider.value = bpm;
+        bpmValue.textContent = bpm;
+        if (isRunning) {
+          restartMetronome();
+        }
+      }
+
+      bpmInc.addEventListener('click', function () { changeBpm(10); });
+      bpmDec.addEventListener('click', function () { changeBpm(-10); });
+
+      // ====== TAP TEMPO ======
+      metTapBtn.addEventListener('click', handleTap);
+      document.addEventListener('keydown', function (e) {
+        if (e.code === 'Space' && !isRunning) {
+          e.preventDefault();
+          handleTap();
+        }
+      });
+
+      function handleTap() {
+        const now = performance.now();
+        if (lastTapTime > 0) {
+          const interval = now - lastTapTime;
+          if (interval > 300 && interval < 3000) {
+            tapTimes.push(interval);
+            if (tapTimes.length > 20) {
+              tapTimes.shift();
+            }
+            const avgInterval = tapTimes.reduce(function (a, b) { return a + b; }, 0) / tapTimes.length;
+            const newBpm = Math.round(60000 / avgInterval);
+            if (newBpm >= 20 && newBpm <= 300) {
+              bpm = newBpm;
+              bpmSlider.value = bpm;
+              bpmValue.textContent = bpm;
+              if (isRunning) {
+                restartMetronome();
+              }
+            }
+          }
+        }
+        lastTapTime = now;
+
+        // Visual feedback
+        metTapBtn.style.transform = 'scale(0.93)';
+        setTimeout(function () {
+          metTapBtn.style.transform = '';
+        }, 100);
+      }
+
+      // ====== START/STOP ======
+      metStartBtn.addEventListener('click', toggleMetronome);
+      document.addEventListener('keydown', function (e) {
+        if (e.code === 'Space' && isRunning) {
+          e.preventDefault();
+          toggleMetronome();
+        }
+      });
+
+      function toggleMetronome() {
+        if (isRunning) {
+          stopMetronome();
+        } else {
+          startMetronome();
+        }
+      }
+
+      function startMetronome() {
+        if (isRunning) return;
+        // Wake up AudioContext on user gesture
+        getAudioCtx();
+        isRunning = true;
+        metStartBtn.textContent = BPMlang.t('met_stop');
+        metStartBtn.className = 'met-start-btn stop';
+        currentBeat = 0;
+        scheduleBeat();
+      }
+
+      function stopMetronome() {
+        isRunning = false;
+        if (timerId) {
+          clearTimeout(timerId);
+          timerId = null;
+        }
+        metStartBtn.textContent = BPMlang.t('met_start');
+        metStartBtn.className = 'met-start-btn start';
+        clearBeatDisplay();
+      }
+
+      function restartMetronome() {
+        if (isRunning) {
+          stopMetronome();
+          startMetronome();
+        }
+      }
+
+      function scheduleBeat() {
+        if (!isRunning) return;
+
+        const isAccent = (currentBeat === 0);
+        playClick(isAccent);
+        updateBeatDisplay(currentBeat);
+
+        currentBeat++;
+        if (currentBeat >= beatsPerMeasure) {
+          currentBeat = 0;
+        }
+
+        const intervalMs = (60000 / bpm);
+        timerId = setTimeout(scheduleBeat, intervalMs);
+      }
+
+      // ====== INIT ======
+      updateTimeSignature();
+      bpmSlider.value = bpm;
+      bpmValue.textContent = bpm;
+
+      // Re-apply translations after BPMlang sets the lang (it fires on DOMContentLoaded)
+      // The met_start/met_stop button text will be updated on toggle
+    })();
+  </script>
+</body>
+</html>
