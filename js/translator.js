@@ -7,7 +7,7 @@
 
   const translations = {
     fr: {
-      siteTitle: "Tap Tempo — Compteur BPM",
+      siteTitle: "Compteur BPM — Tap Tempo &amp; Calculateur de BPM en Ligne",
       tap: "TAP",
       reset: "Réinitialiser",
       bpm: "BPM",
@@ -58,7 +58,7 @@
       terms: "CGU",
     },
     en: {
-      siteTitle: "Tap Tempo — BPM Counter",
+      siteTitle: "BPM Counter — Tap Tempo &amp; Beats Per Minute Calculator Online",
       tap: "TAP",
       reset: "Reset",
       bpm: "BPM",
