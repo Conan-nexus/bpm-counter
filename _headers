@@ -1,3 +1,11 @@
 # Fix content-type for extensionless blog pages
 /blog/*
   Content-Type: text/html
+
+# Cache static assets for 1 year (Core Web Vitals)
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+/img/*
+  Cache-Control: public, max-age=31536000, immutable
