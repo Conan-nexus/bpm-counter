@@ -49,6 +49,8 @@
       faq_a2: "Avec 8 à 12 taps réguliers, le compteur BPM est précis à ±2 BPM près. Tapez régulièrement sur chaque temps pour obtenir les meilleurs résultats.",
       faq_q3: "Le compteur BPM est-il gratuit ?",
       faq_a3: "Oui, il est totalement gratuit, sans inscription ni limite d'utilisation. Soutenu par des publicités discrètes.",
+      // GEO
+      geo_def: "Un <strong>compteur BPM</strong> (battements par minute) est un outil en ligne gratuit qui mesure le tempo de la musique en tapant en rythme. Musiciens, DJ et producteurs l'utilisent pour identifier les tempos des chansons pour le mixage, la pratique et la production musicale.",
       // Cross-links
       tools: "🇫🇷 Outils gratuits en ligne :",
       pseudoGen: "Pseudo Generator",
@@ -115,6 +117,8 @@
       faq_a2: "With 8-12 consistent taps, the BPM counter is accurate to within ±2 BPM. Tap steadily on every beat for best results.",
       faq_q3: "Is the tap tempo tool free?",
       faq_a3: "Yes, it is completely free with no registration or usage limits. Supported by unobtrusive ads.",
+      // GEO
+      geo_def: "A <strong>BPM counter</strong> (beats per minute) is a free online tool that measures the tempo of music by tapping along to the beat. Musicians, DJs, and producers use it to identify song tempos for mixing, practice, and music production.",
       tools: "🇬🇧 Free Online Tools:",
       pseudoGen: "Pseudo Generator",
       mazeGen: "Maze Generator",

@@ -1,0 +1,20 @@
+# Tap Tempo — BPM Counter & Metronome
+> Free online BPM counter and tap tempo tool. Tap to find the beats per minute of any song. Includes visual metronome and note frequency converter.
+
+## Tools
+- [BPM Counter / Tap Tempo](https://tap-tempo.net/): Free online BPM counter. Tap to find the beats per minute of any song. Features include: tap detection, BPM history, genre detection (based on tempo range), and average/min/max stats.
+- [Note to Frequency Converter](https://tap-tempo.net/tools/note-frequencies): Convert musical notes to their corresponding frequencies in Hz. Supports all standard notes from C0 to B8.
+- [Online Metronome](https://tap-tempo.net/tools/metronome): Adjustable BPM metronome for music practice and performance.
+
+## Blog
+- [What is BPM in Music?](https://tap-tempo.net/blog/what-is-bpm-in-music): Complete guide to beats per minute, tempo, and how to measure song speed.
+- [How to Find the BPM of a Song](https://tap-tempo.net/blog/how-to-find-bpm-of-song): Methods to identify song tempo including manual tapping, software, and online tools.
+- [Qu'est-ce que le BPM ?](https://tap-tempo.net/blog/quest-ce-que-le-bpm): Guide complet sur le tempo en musique.
+- [Comment trouver le BPM d'une chanson](https://tap-tempo.net/blog/comment-trouver-bpm-chanson): Méthodes pour identifier le tempo d'une chanson.
+
+## Guides
+- [How to Use Tap Tempo](https://tap-tempo.net/guide/how-to-use-tap-tempo): Step-by-step guide to using the BPM counter effectively.
+- [Comment utiliser Tap Tempo](https://tap-tempo.net/guide/comment-utiliser-tap-tempo): Guide d'utilisation du compteur BPM.
+
+## About
+Tap Tempo is a free online music tool. No registration required. Bilingual EN/FR.
